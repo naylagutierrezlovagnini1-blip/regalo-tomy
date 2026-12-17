@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3A1C3C">
+  <title>Para Tomy ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Gochi+Hand&family=Pinyon+Script&family=Quicksand:wght@300;400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Controles globales -->
+  <button class="volver" id="btnVolver" type="button">← Menú</button>
+
+  <button class="sonido" id="btnSonido" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/>
+      <path class="sonido__onda" d="M15.5 9a4 4 0 0 1 0 6"/>
+      <path class="sonido__onda" d="M18.5 6.5a8 8 0 0 1 0 11"/>
+      <path class="sonido__cruz" d="M16 9l5 6M21 9l-5 6"/>
+    </svg>
+    <span id="textoSonido">Sonido apagado</span>
+  </button>
+
+  <main>
+
+    <!-- ============ PORTADA ============ -->
+    <section class="pantalla pantalla--inicio is-active" id="portada" aria-label="Portada">
+      <div class="cuerpo portada__cuerpo">
+        <button class="portada__camara" id="btnCamara" type="button" aria-label="Abrir y entrar al menú">
+          <img src="assets/camara-cj.png" alt="">
+        </button>
+        <p class="portada__texto">La ciudad cambia de<br>luces y de dueños cada<br>noche</p>
+      </div>
+    </section>
+
+    <!-- ============ MENÚ: CONTROLES REMOTO ============ -->
+    <section class="pantalla pantalla--menu" id="menu" aria-labelledby="tituloMenu">
+      <div class="cuerpo">
+        <header class="menu__cabecera">
+          <h1 class="menu__titulo" id="tituloMenu">Elegí una carpeta</h1>
+          <p class="menu__subtitulo">Cada una guarda algo distinto. Tocá para abrirla.</p>
+        </header>
+
+        <nav class="remotos" aria-label="Secciones">
+
+          <button class="control-carpeta control-carpeta--carta" type="button" data-destino="carta">
+            <span class="control-carpeta__cuerpo">
+              <span class="control-carpeta__emisor" aria-hidden="true"></span>
+              <span class="control-carpeta__pantalla">
+                <span class="control-carpeta__nombre">Carta</span>
+                <span class="control-carpeta__frase">para leer despacio</span>
+              </span>
+              <span class="control-carpeta__teclas" aria-hidden="true">
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+              </span>
+              <span class="control-carpeta__dpad" aria-hidden="true"></span>
+              <span class="control-carpeta__fila" aria-hidden="true">
+                <span class="tecla-grande"></span><span class="tecla-grande tecla-grande--naranja"></span>
+              </span>
+            </span>
+          </button>
+
+          <button class="control-carpeta control-carpeta--frases" type="button" data-destino="frases">
+            <span class="control-carpeta__cuerpo">
+              <span class="control-carpeta__emisor" aria-hidden="true"></span>
+              <span class="control-carpeta__pantalla">
+                <span class="control-carpeta__nombre">Frases</span>
+                <span class="control-carpeta__frase">palabras prestadas</span>
+              </span>
+              <span class="control-carpeta__teclas" aria-hidden="true">
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+              </span>
+              <span class="control-carpeta__dpad" aria-hidden="true"></span>
+              <span class="control-carpeta__fila" aria-hidden="true">
+                <span class="tecla-grande"></span><span class="tecla-grande tecla-grande--naranja"></span>
+              </span>
+            </span>
+          </button>
+
+          <button class="control-carpeta control-carpeta--sorpresa" type="button" data-destino="sorpresa">
+            <span class="control-carpeta__cuerpo">
+              <span class="control-carpeta__emisor" aria-hidden="true"></span>
+              <span class="control-carpeta__pantalla">
+                <span class="control-carpeta__nombre">Sorpresa</span>
+                <span class="control-carpeta__frase">kit de emergencia</span>
+              </span>
+              <span class="control-carpeta__teclas" aria-hidden="true">
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+                <span class="tecla"></span><span class="tecla"></span><span class="tecla"></span>
+              </span>
+              <span class="control-carpeta__dpad" aria-hidden="true"></span>
+              <span class="control-carpeta__fila" aria-hidden="true">
+                <span class="tecla-grande"></span><span class="tecla-grande tecla-grande--naranja"></span>
+              </span>
+            </span>
+          </button>
+
+        </nav>
+
+        <p class="menu__pie">Abriste las tres. Volvé cuando quieras ♡</p>
+      </div>
+    </section>
+
+    <!-- ============ CARTA ============ -->
+    <section class="pantalla pantalla--carta" id="carta" aria-labelledby="tituloCarta">
+      <div class="cuerpo carta__cuerpo">
+
+        <div class="carta__izq">
+          <img class="carta__pistolas" src="assets/pistolas.png" alt="" aria-hidden="true">
+        </div>
+
+        <div class="carta__texto">
+          <h2 class="carta__titulo" id="tituloCarta">Tomy:</h2>
+          <p>Siempre dispuesto a prenderte a un plan, especialmente si hay joda de por medio.</p>
+          <p>Más allá de las risas, las salidas y las ocurrencias, me alegra haberte conocido y haber compartido este último año con vos. Sos un amigo con una energía particular.</p>
+          <p>Espero que nunca pierdas esa espontaneidad, esas ganas de vivir cosas nuevas y esa capacidad de convertir cualquier plan en una aventura. Que te sobren motivos para reír y proyectos por cumplir.</p>
+          <p>Gracias por las risas, las locuras y por formar parte de este año. Ojalá sigamos compartiendo juntadas, aventuras y muchos momentos más.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ FRASES ============ -->
+    <section class="pantalla pantalla--frases" id="frases" aria-label="Frases">
+      <div class="cuerpo frases__cuerpo">
+
+        <img class="frases__cabeza" src="assets/cabeza-cj.png" alt="" aria-hidden="true">
+        <img class="frases__respeto" src="assets/respect.png" alt="" aria-hidden="true">
+
+        <blockquote class="frase frase--1">
+          <p>No nacimos para ser el personaje más prolijo de la historia, sino el que sigue en pie después de cada explosión.</p>
+          <footer>-Frase que nunca dijo Tommy Vercetti</footer>
+        </blockquote>
+
+        <blockquote class="frase frase--2">
+          <p>El verdadero tesoro nunca estuvo en el golpe final, sino en no caer solo.</p>
+          <footer>-Frase que nunca dijo Luis López</footer>
+        </blockquote>
+
+      </div>
+    </section>
+
+    <!-- ============ SORPRESA: MINI JUEGO ============ -->
+    <section class="pantalla pantalla--sorpresa" id="sorpresa" aria-labelledby="tituloSorpresa">
+      <div class="cuerpo sorpresa__cuerpo">
+
+        <header class="sorpresa__cabecera">
+          <p class="sorpresa__etiqueta">Misión</p>
+          <h2 class="sorpresa__titulo" id="tituloSorpresa">Recogé las estrellas</h2>
+          <p class="sorpresa__ayuda">Juntá las estrellas antes de que se acabe el tiempo y esquivá a la policía.</p>
+        </header>
+
+        <div class="juego">
+          <div class="juego__hud" aria-live="polite">
+            <span>Estrellas <strong id="estrellas">0</strong>/6</span>
+            <span>Tiempo <strong id="tiempo">45</strong></span>
+          </div>
+
+          <div class="juego__escenario">
+            <canvas id="ciudad" width="640" height="640" role="img" aria-label="Mapa de la ciudad. Tu personaje es la cabeza amarilla; juntá las estrellas."></canvas>
+
+            <div class="juego__panel-capa" id="capaPanel" hidden>
+              <div class="juego__panel">
+                <p class="juego__titulo" id="tituloPanel">Recogé las estrellas</p>
+                <p class="juego__texto" id="textoPanel">Juntá las 6 estrellas antes de que se acabe el tiempo. La policía te persigue.</p>
+                <button class="boton" id="btnAccion" type="button">Empezar misión</button>
+              </div>
+            </div>
+
+            <img class="juego__respeto" id="respeto" src="assets/respect.png" alt="Mission passed! Respect +99" hidden>
+          </div>
+
+          <div class="mandos" aria-label="Controles del juego">
+            <button class="mando mando--arriba" type="button" data-dir="arriba" aria-label="Arriba">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6l7 9H5z"/></svg>
+            </button>
+            <button class="mando mando--izq" type="button" data-dir="izq" aria-label="Izquierda">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l9-7v14z"/></svg>
+            </button>
+            <button class="mando mando--abajo" type="button" data-dir="abajo" aria-label="Abajo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18l-7-9h14z"/></svg>
+            </button>
+            <button class="mando mando--der" type="button" data-dir="der" aria-label="Derecha">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 12l-9 7V5z"/></svg>
+            </button>
+          </div>
+          <p class="juego__teclas">También podés usar las flechas o WASD.</p>
+        </div>
+
+        <div class="sorpresa__final" id="final" aria-live="polite">
+          <p class="sorpresa__mensaje">Que te sobren motivos para reír y proyectos por cumplir.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Capa para la lluvia final -->
+  <div class="lluvia" id="lluvia" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

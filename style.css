@@ -1,0 +1,800 @@
+/* =========================================================
+   Para Tomy — estilos
+   Paleta de la referencia: gris morado, azules, morado oscuro,
+   cian y naranja de los títulos de GTA.
+   ========================================================= */
+
+:root {
+  --gris-morado: #6D6C7C;
+  --azul-menu: #A5C3D6;
+  --morado-oscuro: #3A1C3C;
+  --morado-ciudad: #2B1A33;
+  --cian: #2BDDEB;
+  --naranja: #F5B42A;
+  --gris-frases: #B5BFCA;
+  --texto-oscuro: #2A2A2A;
+  --azul-texto: #3B6FD4;
+  --teal: #006872;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --rebote: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Quicksand', system-ui, sans-serif;
+  color: var(--texto-oscuro);
+  background: var(--morado-oscuro);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
+h1:focus, h2:focus, h3:focus { outline: none; }
+
+/* ---------- Pantallas ---------- */
+.pantalla {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(env(safe-area-inset-top, 0px) + 72px) 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s linear .8s;
+}
+
+.pantalla.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s;
+}
+
+/* Centra el contenido sin cortarlo cuando no entra en la pantalla */
+.cuerpo {
+  margin: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pantalla--inicio { padding: 24px; color: var(--naranja); background: var(--gris-morado); }
+.pantalla--menu { color: var(--teal); background: var(--azul-menu); }
+.pantalla--carta { color: var(--cian); background: var(--morado-oscuro); }
+.pantalla--frases { color: var(--texto-oscuro); background: var(--gris-frases); }
+.pantalla--sorpresa { color: var(--teal); background: var(--azul-menu); }
+
+/* ---------- Controles globales ---------- */
+.volver,
+.sonido {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  z-index: 100;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: rgba(43, 26, 51, .93);
+  color: var(--cian);
+  font-family: 'Special Elite', monospace;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.volver {
+  left: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s linear .5s;
+}
+
+.volver.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s;
+}
+
+.sonido { right: 14px; }
+
+.sonido svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sonido svg > path:first-child { fill: currentColor; stroke: none; }
+.sonido[aria-pressed="false"] .sonido__onda { display: none; }
+.sonido[aria-pressed="true"] .sonido__cruz { display: none; }
+
+/* ---------- Portada ---------- */
+.portada__cuerpo {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+}
+
+.portada__camara {
+  justify-self: center;
+  width: min(100%, 500px);
+  border-radius: 8px;
+  animation: camaraEntra 1.4s var(--ease) .15s backwards;
+  transition: transform .6s var(--ease);
+}
+
+.portada__camara img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 24px rgba(20, 10, 30, .35));
+  animation: flotar 7s ease-in-out 2s infinite;
+}
+
+.portada__camara:hover,
+.portada__camara:focus-visible { transform: translateY(-6px) rotate(-1deg); }
+.portada__camara:active { transform: scale(.98); }
+
+.portada__texto {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  line-height: 1.5;
+  color: var(--naranja);
+  text-align: center;
+  animation: escribir 1.2s var(--ease) .9s backwards;
+}
+
+/* ---------- Menú: controles remoto ---------- */
+.menu__cabecera { text-align: center; }
+
+.menu__titulo {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(2.9rem, 9vw, 5.4rem);
+  line-height: 1.1;
+  color: var(--teal);
+}
+
+.menu__subtitulo {
+  margin-top: .3em;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  color: #0B4F58;
+}
+
+/* Cada carpeta es un control remoto. --ancho controla el tamaño de todo lo de adentro */
+.remotos {
+  --ancho: clamp(150px, 15vw, 196px);
+  width: min(900px, 100%);
+  margin-top: clamp(20px, 4vh, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+.control-carpeta {
+  position: relative;
+  display: block;
+  width: var(--ancho);
+  aspect-ratio: 1 / 1.8;
+}
+
+.control-carpeta__cuerpo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--ancho) * .05);
+  padding: calc(var(--ancho) * .16) calc(var(--ancho) * .1) calc(var(--ancho) * .12);
+  border-radius: 38% 38% 26% 26% / 18% 18% 10% 10%;
+  background: var(--cuerpo);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .22),
+    inset 0 -8px 14px rgba(0, 0, 0, .18),
+    0 20px 26px -12px rgba(20, 10, 30, .5);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+
+/* Costura punteada: la carpeta conserva su forma de carpeta */
+.control-carpeta__cuerpo::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed var(--costura);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.control-carpeta--carta    { --cuerpo: #006872; --costura: rgba(255, 255, 255, .45); }
+.control-carpeta--frases   { --cuerpo: #86AACB; --costura: rgba(37, 52, 80, .45); }
+.control-carpeta--sorpresa { --cuerpo: #2480B5; --costura: rgba(255, 255, 255, .45); }
+
+/* Emisor infrarrojo arriba */
+.control-carpeta__emisor {
+  width: calc(var(--ancho) * .22);
+  height: calc(var(--ancho) * .05);
+  border-radius: 6px;
+  background: #1B1530;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, .15);
+}
+
+/* Pantalla LCD donde va el nombre de la carpeta */
+.control-carpeta__pantalla {
+  width: 100%;
+  min-height: calc(var(--ancho) * .42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--ancho) * .04);
+  border-radius: 10px;
+  background: #1B1530;
+  color: var(--cian);
+  text-align: center;
+  box-shadow: inset 0 0 0 3px #0C0816, inset 0 6px 12px rgba(0, 0, 0, .5);
+}
+
+.control-carpeta__nombre {
+  font-family: 'Pinyon Script', cursive;
+  font-size: calc(var(--ancho) * .17);
+  line-height: 1;
+}
+
+.control-carpeta__frase {
+  margin-top: .2em;
+  font-family: 'Special Elite', monospace;
+  font-size: calc(var(--ancho) * .07);
+  line-height: 1.2;
+  color: #8FEFF7;
+}
+
+/* Teclas pequeñas */
+.control-carpeta__teclas {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--ancho) * .04);
+  justify-items: center;
+}
+
+.tecla {
+  width: calc(var(--ancho) * .13);
+  height: calc(var(--ancho) * .13);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #D9DDE4 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .25);
+}
+
+/* D-pad: cruz decorativa */
+.control-carpeta__dpad {
+  position: relative;
+  width: calc(var(--ancho) * .42);
+  height: calc(var(--ancho) * .42);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #FFFFFF, #D9DDE4 75%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .25);
+}
+
+.control-carpeta__dpad::before,
+.control-carpeta__dpad::after {
+  content: "";
+  position: absolute;
+  background: #2A2A36;
+  border-radius: 3px;
+}
+
+.control-carpeta__dpad::before {
+  left: 50%;
+  top: 22%;
+  bottom: 22%;
+  width: 22%;
+  transform: translateX(-50%);
+}
+
+.control-carpeta__dpad::after {
+  top: 50%;
+  left: 22%;
+  right: 22%;
+  height: 22%;
+  transform: translateY(-50%);
+}
+
+/* Fila de teclas grandes */
+.control-carpeta__fila {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--ancho) * .06);
+}
+
+.tecla-grande {
+  flex: 1;
+  height: calc(var(--ancho) * .16);
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #D9DDE4 70%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, .25);
+}
+
+.tecla-grande--naranja {
+  background: radial-gradient(circle at 35% 30%, #FFE7A8, var(--naranja) 75%);
+}
+
+/* Al pasar el mouse, las teclas se encienden y el control se inclina */
+.control-carpeta:hover .control-carpeta__cuerpo,
+.control-carpeta:focus-visible .control-carpeta__cuerpo {
+  transform: translateY(-6px) rotate(-2deg);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .22),
+    inset 0 -8px 14px rgba(0, 0, 0, .18),
+    0 26px 30px -12px rgba(20, 10, 30, .55);
+}
+
+.control-carpeta:nth-child(even):hover .control-carpeta__cuerpo,
+.control-carpeta:nth-child(even):focus-visible .control-carpeta__cuerpo {
+  transform: translateY(-6px) rotate(2deg);
+}
+
+.control-carpeta:hover .tecla,
+.control-carpeta:focus-visible .tecla { filter: brightness(1.12); }
+
+.control-carpeta.is-pulsada .tecla-grande--naranja { animation: pulsarTecla .38s var(--ease); }
+.control-carpeta:active .control-carpeta__cuerpo { transform: scale(.97); }
+
+.menu__pie {
+  margin-top: clamp(22px, 5vh, 44px);
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(.85rem, 1.9vw, 1rem);
+  color: var(--teal);
+  text-align: center;
+}
+
+/* ---------- Carta ---------- */
+.carta__cuerpo {
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 80px);
+  align-items: stretch;
+}
+
+/* El izquierdo tiene solo las pistolas, abajo */
+.carta__izq {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.carta__pistolas {
+  width: min(100%, 520px);
+  height: auto;
+  pointer-events: none;
+  animation: mecer 8s ease-in-out infinite;
+}
+
+.carta__texto {
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.7;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--cian);
+}
+
+.carta__titulo {
+  font-family: 'Gochi Hand', cursive;
+  font-weight: 400;
+  font-size: 2.2em;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cian);
+  text-underline-offset: .12em;
+  margin-bottom: .3em;
+}
+
+.carta__texto p + p { margin-top: 1.1em; }
+
+/* ---------- Frases ---------- */
+.frases__cuerpo {
+  position: relative;
+  width: min(1000px, 100%);
+  height: min(74dvh, 620px);
+}
+
+.frase {
+  position: absolute;
+  z-index: 1;
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.5;
+  color: var(--texto-oscuro);
+  text-align: center;
+}
+
+.frase footer {
+  margin-top: .4em;
+  font-size: .9em;
+  color: var(--azul-texto);
+}
+
+.frase--1 { left: 4%; top: 8%; width: 52%; }
+.frase--2 { left: 46%; top: 60%; width: 52%; }
+
+.frases__cabeza {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: min(22vw, 270px);
+  height: auto;
+  pointer-events: none;
+  animation: flotar 8s ease-in-out infinite;
+}
+
+.frases__respeto {
+  position: absolute;
+  left: 6%;
+  top: 68%;
+  width: min(30vw, 320px);
+  height: auto;
+  pointer-events: none;
+  animation: mecer 9s ease-in-out infinite;
+}
+
+/* ---------- Sorpresa: mini juego ---------- */
+.sorpresa__cuerpo { width: min(860px, 100%); }
+
+.sorpresa__cabecera {
+  text-align: center;
+  margin-bottom: clamp(14px, 2.5vh, 24px);
+}
+
+.sorpresa__etiqueta {
+  font-family: 'Special Elite', monospace;
+  font-size: .82rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #0B4F58;
+}
+
+.sorpresa__titulo {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  line-height: 1.1;
+  color: var(--teal);
+}
+
+.sorpresa__ayuda {
+  margin: .4em auto 0;
+  max-width: 540px;
+  font-size: clamp(1rem, 1.9vw, 1.15rem);
+  color: #0B4F58;
+}
+
+.juego {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.juego__hud {
+  width: min(560px, 92vw, max(240px, calc(100dvh - 430px)));
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  color: var(--morado-oscuro);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.juego__hud strong {
+  color: var(--naranja);
+  -webkit-text-stroke: 0.4px var(--morado-oscuro);
+}
+
+/* Ciudad en canvas con borde de juego */
+.juego__escenario {
+  position: relative;
+  width: min(560px, 92vw, max(240px, calc(100dvh - 430px)));
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--morado-oscuro), 0 22px 30px -14px rgba(20, 10, 30, .6);
+}
+
+#ciudad {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background: var(--morado-ciudad);
+}
+
+.juego__panel-capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 10, 30, .55);
+}
+
+.juego__panel {
+  width: min(380px, 100%);
+  padding: clamp(18px, 3vw, 26px);
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(43, 26, 51, .96);
+  color: var(--cian);
+  box-shadow: 0 0 0 2px var(--naranja), 0 18px 30px -10px rgba(0, 0, 0, .6);
+  animation: aparecer .5s var(--ease) backwards;
+}
+
+.juego__titulo {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--naranja);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.juego__texto {
+  margin: .5em 0 1em;
+  font-size: clamp(1rem, 1.9vw, 1.1rem);
+  line-height: 1.45;
+}
+
+.boton {
+  min-height: 46px;
+  padding: .6rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--naranja);
+  background: var(--naranja);
+  color: var(--morado-oscuro);
+  font-family: 'Abril Fatface', serif;
+  font-size: 1rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  transition: transform .2s var(--ease), background .2s;
+}
+
+.boton:hover { transform: translateY(-2px); background: #FFC94D; }
+.boton:active { transform: scale(.97); }
+
+/* "Mission passed!" al ganar */
+.juego__respeto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(72%, 360px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: respetoEntra 1.2s var(--rebote) backwards;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5));
+}
+
+/* Mandos en pantalla, para tocar con el dedo */
+.mandos {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+}
+
+.mando {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--cian);
+  color: var(--morado-oscuro);
+  box-shadow: 0 6px 0 #1A8F99, 0 10px 14px -6px rgba(0, 0, 0, .4);
+  transition: transform .08s ease, box-shadow .08s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mando svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.mando:active,
+.mando.is-activo {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1A8F99, 0 4px 8px -4px rgba(0, 0, 0, .4);
+}
+
+.mando--arriba { grid-column: 2; grid-row: 1; }
+.mando--izq { grid-column: 1; grid-row: 2; }
+.mando--abajo { grid-column: 2; grid-row: 2; }
+.mando--der { grid-column: 3; grid-row: 2; }
+
+.juego__teclas {
+  font-family: 'Special Elite', monospace;
+  font-size: .8rem;
+  color: #0B4F58;
+  text-align: center;
+}
+
+.sorpresa__final {
+  margin-top: clamp(16px, 3vh, 28px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 1.4s var(--ease), transform 1.4s var(--ease);
+}
+
+.sorpresa__final.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.sorpresa__mensaje {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.3;
+  color: var(--teal);
+}
+
+/* ---------- Lluvia final: estrellas ---------- */
+.lluvia {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pieza {
+  position: absolute;
+  top: -60px;
+  left: var(--x);
+  width: var(--tam);
+  height: var(--tam);
+  color: var(--color);
+  opacity: 0;
+  animation: caer var(--dur) linear var(--retraso) forwards;
+}
+
+.pieza svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes camaraEntra {
+  from { opacity: 0; transform: translateX(-40px) rotate(-4deg) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes mecer {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+@keyframes escribir {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes respetoEntra {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-8deg); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+@keyframes pulsarTecla {
+  0% { transform: scale(1); }
+  50% { transform: scale(.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes caer {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: .95; }
+  100% { opacity: .7; transform: translate3d(var(--deriva), 112vh, 0) rotate(var(--giro)); }
+}
+
+/* Las animaciones de entrada se disparan al activarse cada pantalla */
+.pantalla.is-active .carta__texto { animation: escribir 1.2s var(--ease) .2s backwards; }
+.pantalla.is-active .frase { animation: aparecer 1.6s var(--ease) backwards; }
+.pantalla.is-active .frase--2 { animation-delay: 1.4s; }
+.pantalla.is-active .control-carpeta { animation: aparecer .9s var(--ease) backwards; }
+.pantalla.is-active .control-carpeta:nth-child(2) { animation-delay: .15s; }
+.pantalla.is-active .control-carpeta:nth-child(3) { animation-delay: .3s; }
+
+/* ---------- Adaptación a celulares ---------- */
+@media (max-width: 760px) {
+  .portada__cuerpo { grid-template-columns: 1fr; }
+  .portada__camara { width: min(76%, 380px); }
+
+  .carta__cuerpo { grid-template-columns: 1fr; }
+  .carta__izq { align-items: center; }
+  .carta__pistolas { width: min(78%, 320px); }
+
+  .frases__cuerpo { height: auto; display: flex; flex-direction: column; gap: 30px; }
+  .frase { position: static; width: 100%; }
+  .frases__cabeza,
+  .frases__respeto {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 48vw;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .remotos {
+    --ancho: clamp(140px, 42vw, 180px);
+    gap: 16px 14px;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .pieza { display: none; }
+}
